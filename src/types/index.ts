@@ -32,6 +32,12 @@ export interface FieldDefinition {
   options?: string[]; // For select/multiselect fields
 }
 
+export interface OperatorDefinition {
+  value: Operator;
+  label: string;
+  requiresTwoValues?: boolean;
+}
+
 export interface Employee {
   id: number;
   name: string;

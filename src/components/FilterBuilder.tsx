@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Box, Button, Typography, Paper } from '@mui/material';
 import { Plus, FilterX } from 'lucide-react';
 import { FilterCondition, FieldDefinition } from '../types';

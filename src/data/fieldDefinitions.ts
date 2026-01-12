@@ -2,115 +2,115 @@ import { FieldDefinition, OperatorDefinition } from '../types';
 
 export const fieldDefinitions: FieldDefinition[] = [
   {
-    id: 'name',
+    key: 'name',
     label: 'Name',
     type: 'text',
-    path: 'name'
+    operators: ['equals', 'contains', 'startsWith', 'endsWith', 'notContains']
   },
   {
-    id: 'email',
+    key: 'email',
     label: 'Email',
     type: 'text',
-    path: 'email'
+    operators: ['equals', 'contains', 'startsWith', 'endsWith', 'notContains']
   },
   {
-    id: 'department',
+    key: 'department',
     label: 'Department',
     type: 'select',
-    path: 'department',
+    operators: ['is', 'isNot'],
     options: [
-      { label: 'Engineering', value: 'Engineering' },
-      { label: 'Design', value: 'Design' },
-      { label: 'Marketing', value: 'Marketing' },
-      { label: 'Sales', value: 'Sales' },
-      { label: 'HR', value: 'HR' },
-      { label: 'Finance', value: 'Finance' },
-      { label: 'Product', value: 'Product' },
-      { label: 'Customer Success', value: 'Customer Success' }
+      'Engineering',
+      'Design',
+      'Marketing',
+      'Sales',
+      'HR',
+      'Finance',
+      'Product',
+      'Customer Success'
     ]
   },
   {
-    id: 'role',
+    key: 'role',
     label: 'Role',
     type: 'text',
-    path: 'role'
+    operators: ['equals', 'contains', 'startsWith', 'endsWith', 'notContains']
   },
   {
-    id: 'salary',
+    key: 'salary',
     label: 'Salary',
     type: 'amount',
-    path: 'salary'
+    operators: ['between', 'greaterThan', 'lessThan', 'greaterThanOrEqual', 'lessThanOrEqual']
   },
   {
-    id: 'joinDate',
+    key: 'joinDate',
     label: 'Join Date',
     type: 'date',
-    path: 'joinDate'
+    operators: ['between']
   },
   {
-    id: 'isActive',
+    key: 'isActive',
     label: 'Active Status',
     type: 'boolean',
-    path: 'isActive'
+    operators: ['is']
   },
   {
-    id: 'skills',
+    key: 'skills',
     label: 'Skills',
     type: 'multiselect',
-    path: 'skills',
+    operators: ['in', 'notIn'],
     options: [
-      { label: 'React', value: 'React' },
-      { label: 'TypeScript', value: 'TypeScript' },
-      { label: 'Python', value: 'Python' },
-      { label: 'Node.js', value: 'Node.js' },
-      { label: 'AWS', value: 'AWS' },
-      { label: 'Docker', value: 'Docker' },
-      { label: 'Figma', value: 'Figma' },
-      { label: 'SQL', value: 'SQL' },
-      { label: 'JavaScript', value: 'JavaScript' },
-      { label: 'Java', value: 'Java' },
-      { label: 'Kubernetes', value: 'Kubernetes' },
-      { label: 'GraphQL', value: 'GraphQL' }
+      'React',
+      'TypeScript',
+      'Python',
+      'Node.js',
+      'AWS',
+      'Docker',
+      'Figma',
+      'SQL',
+      'JavaScript',
+      'Java',
+      'Kubernetes',
+      'GraphQL'
     ]
   },
   {
-    id: 'city',
+    key: 'address.city',
     label: 'City',
     type: 'text',
-    path: 'address.city'
+    operators: ['equals', 'contains', 'startsWith', 'endsWith', 'notContains']
   },
   {
-    id: 'state',
+    key: 'address.state',
     label: 'State',
     type: 'select',
-    path: 'address.state',
+    operators: ['is', 'isNot'],
     options: [
-      { label: 'California (CA)', value: 'CA' },
-      { label: 'New York (NY)', value: 'NY' },
-      { label: 'Texas (TX)', value: 'TX' },
-      { label: 'Washington (WA)', value: 'WA' },
-      { label: 'Florida (FL)', value: 'FL' },
-      { label: 'Illinois (IL)', value: 'IL' },
-      { label: 'Massachusetts (MA)', value: 'MA' },
-      { label: 'Oregon (OR)', value: 'OR' },
-      { label: 'Colorado (CO)', value: 'CO' },
-      { label: 'Georgia (GA)', value: 'GA' },
-      { label: 'Arizona (AZ)', value: 'AZ' },
-      { label: 'Pennsylvania (PA)', value: 'PA' },
-      { label: 'DC', value: 'DC' }
+      'CA',
+      'NY',
+      'TX',
+      'WA',
+      'FL',
+      'IL',
+      'MA',
+      'OR',
+      'CO',
+      'GA',
+      'AZ',
+      'PA',
+      'DC'
     ]
   },
   {
-    id: 'projects',
+    key: 'projects',
     label: 'Project Count',
     type: 'number',
-    path: 'projects'
+    operators: ['equals', 'greaterThan', 'lessThan', 'greaterThanOrEqual', 'lessThanOrEqual']
   },
   {
-    id: 'performanceRating',
+    key: 'performanceRating',
     label: 'Performance Rating',
     type: 'number',
-    path: 'performanceRating'
+    operators: ['equals', 'greaterThan', 'lessThan', 'greaterThanOrEqual', 'lessThanOrEqual']
   }
 ];
 
@@ -120,7 +120,7 @@ export const operatorsByType: Record<string, OperatorDefinition[]> = {
     { value: 'contains', label: 'Contains' },
     { value: 'startsWith', label: 'Starts With' },
     { value: 'endsWith', label: 'Ends With' },
-    { value: 'doesNotContain', label: 'Does Not Contain' }
+    { value: 'notContains', label: 'Does Not Contain' }
   ],
   number: [
     { value: 'equals', label: 'Equals' },
